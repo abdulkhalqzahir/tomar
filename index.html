@@ -1,834 +1,193 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABDULKHALQ | چوونەژوورەوە</title>
-  <style>
-    /* Reset & Base */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, 'Vazirmatn', system-ui, -apple-system, sans-serif;
-    }
-
-    :root {
-      /* Theme: Deep Obsidian Black, Royal Purple & Neon Crimson Red */
-      --bg-dark: #06050b;
-      --bg-card: rgba(14, 11, 22, 0.82);
-      --primary: #9333ea;
-      --primary-hover: #a855f7;
-      --primary-light: #c084fc;
-      --accent-red: #f43f5e;
-      --accent-red-hover: #e11d48;
-      --accent-rose: #fb7185;
-      --border-color: rgba(168, 85, 247, 0.32);
-      --border-focus: #c084fc;
-      --text-main: #f8fafc;
-      --text-muted: #a1a1aa;
-      --text-dim: #71717a;
-      --error-color: #f43f5e;
-      --error-bg: rgba(244, 63, 94, 0.16);
-      --shadow-ambient: 0 25px 65px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(147, 51, 234, 0.28), 0 0 25px rgba(244, 63, 94, 0.22);
-      --shadow-glow: 0 0 28px rgba(168, 85, 247, 0.45);
-      --input-bg: rgba(10, 8, 16, 0.85);
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(circle at 18% 20%, rgba(147, 51, 234, 0.26) 0%, transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(244, 63, 94, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(126, 34, 206, 0.08) 0%, transparent 60%);
-      overflow-x: hidden;
-      position: relative;
-      padding: 20px;
-    }
-
-    /* Subtle Animated Accounting Grid Background */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-size: 38px 38px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Floating Red & Purple Ambient Glowing Elements */
-    .floating-shape {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(65px);
-      z-index: 1;
-      opacity: 0.65;
-      animation: floatSlow 14s infinite ease-in-out alternate;
-    }
-
-    .shape-1 {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(147, 51, 234, 0.45), transparent 70%);
-      top: -90px;
-      right: -70px;
-      animation-duration: 15s;
-    }
-
-    .shape-2 {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.38), transparent 70%);
-      bottom: -70px;
-      left: -60px;
-      animation-duration: 17s;
-      animation-delay: -5s;
-    }
-
-    .shape-3 {
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(217, 70, 239, 0.28), transparent 70%);
-      top: 55%;
-      right: 12%;
-      animation-duration: 20s;
-      animation-delay: -9s;
-    }
-
-    /* Floating Accounting & Dynamic Symbols */
-    .floating-finance-icons {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .f-icon {
-      position: absolute;
-      color: rgba(192, 132, 252, 0.18);
-      font-size: 26px;
-      user-select: none;
-      animation: driftIcon 20s infinite linear;
-    }
-
-    .f-icon.i1 { top: 12%; left: 10%; animation-duration: 26s; font-size: 32px; color: rgba(244, 63, 94, 0.2); }
-    .f-icon.i2 { top: 75%; left: 8%; animation-duration: 22s; animation-delay: -4s; font-size: 26px; color: rgba(168, 85, 247, 0.22); }
-    .f-icon.i3 { top: 20%; right: 12%; animation-duration: 28s; animation-delay: -8s; font-size: 34px; color: rgba(251, 113, 133, 0.22); }
-    .f-icon.i4 { top: 70%; right: 10%; animation-duration: 24s; animation-delay: -12s; font-size: 28px; color: rgba(192, 132, 252, 0.22); }
-    .f-icon.i5 { top: 45%; left: 3%; animation-duration: 30s; animation-delay: -16s; font-size: 24px; color: rgba(244, 63, 94, 0.18); }
-
-    @keyframes floatSlow {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, 45px) scale(1.1); }
-      100% { transform: translate(-25px, -35px) scale(0.95); }
-    }
-
-    @keyframes driftIcon {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.25; }
-      50% { transform: translateY(-35px) rotate(18deg); opacity: 0.55; }
-      100% { transform: translateY(0) rotate(0deg); opacity: 0.25; }
-    }
-
-    /* Main Container with Smooth Perspective */
-    .login-wrapper {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 440px;
-      perspective: 1000px;
-    }
-
-    /* Glassmorphic Obsidian Card with Purple & Red Glow */
-    .login-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border: 1.5px solid var(--border-color);
-      border-radius: 26px;
-      padding: 42px 36px;
-      box-shadow: var(--shadow-ambient);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.2, 0, 0.38, 0.9), box-shadow 0.3s ease;
-      will-change: transform;
-    }
-
-    /* Scanner Beam in Purple & Red */
-    .login-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 200%;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, var(--primary-light), var(--accent-red), var(--accent-rose), transparent);
-      animation: scanline 5s linear infinite;
-    }
-
-    @keyframes scanline {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
-    }
-
-    /* Card Header */
-    .card-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .brand-icon-wrapper {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 16px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-icon-bg {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(244, 63, 94, 0.28));
-      border: 1.5px solid rgba(192, 132, 252, 0.5);
-      border-radius: 22px;
-      transform: rotate(45deg);
-      box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.5), 0 0 20px rgba(244, 63, 94, 0.35);
-      animation: pulseGlow 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: rotate(45deg) scale(1); box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.5), 0 0 20px rgba(244, 63, 94, 0.35); }
-      100% { transform: rotate(45deg) scale(1.08); box-shadow: 0 14px 35px rgba(147, 51, 234, 0.7), 0 0 30px rgba(244, 63, 94, 0.55); }
-    }
-
-    .brand-icon-svg {
-      position: relative;
-      z-index: 2;
-      width: 40px;
-      height: 40px;
-      color: #c084fc;
-      filter: drop-shadow(0 2px 8px rgba(244, 63, 94, 0.6));
-    }
-
-    .card-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      letter-spacing: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .title-gradient {
-      background: linear-gradient(135deg, #ffffff 15%, #c084fc 50%, #f43f5e 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(168, 85, 247, 0.4));
-    }
-
-    .card-subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .accounting-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding: 4px 14px;
-      border-radius: 20px;
-      background: rgba(147, 51, 234, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      font-size: 12px;
-      color: #f472b6;
-      font-weight: 600;
-    }
-
-    .tag-dot {
-      width: 6px;
-      height: 6px;
-      background-color: #f43f5e;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #f43f5e;
-      animation: blink 1.8s infinite ease-in-out;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    /* Form Fields */
-    .form-group {
-      margin-bottom: 22px;
-      position: relative;
-    }
-
-    .field-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #e4e4e7;
-      margin-bottom: 8px;
-    }
-
-    .field-label svg {
-      width: 16px;
-      height: 16px;
-      color: #c084fc;
-    }
-
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-field {
-      width: 100%;
-      height: 52px;
-      background: var(--input-bg);
-      border: 1.5px solid rgba(168, 85, 247, 0.3);
-      border-radius: 14px;
-      padding: 0 16px 0 46px;
-      color: var(--text-main);
-      font-size: 15px;
-      outline: none;
-      transition: all 0.3s ease;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    .input-field::placeholder {
-      color: var(--text-dim);
-      font-size: 13.5px;
-    }
-
-    .input-field:focus {
-      border-color: #c084fc;
-      background: rgba(18, 14, 28, 0.95);
-      box-shadow: 
-        0 0 0 3px rgba(147, 51, 234, 0.3),
-        0 8px 24px -4px rgba(0, 0, 0, 0.7),
-        0 0 20px rgba(244, 63, 94, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-dim);
-      transition: color 0.3s;
-      pointer-events: none;
-    }
-
-    .input-field:focus ~ .input-icon {
-      color: #c084fc;
-    }
-
-    /* Password Toggle Button */
-    .toggle-password {
-      position: absolute;
-      left: 14px;
-      background: none;
-      border: none;
-      color: var(--text-dim);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      border-radius: 6px;
-      transition: color 0.25s, transform 0.2s;
-      outline: none;
-      z-index: 2;
-    }
-
-    .toggle-password:hover {
-      color: #c084fc;
-      transform: scale(1.1);
-    }
-
-    /* Error Message Box */
-    .error-container {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      background: var(--error-bg);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 20px;
-      animation: fadeInSlide 0.3s ease-out;
-    }
-
-    .error-container.show {
-      display: flex;
-    }
-
-    .error-icon {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      color: var(--error-color);
-    }
-
-    @keyframes fadeInSlide {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Shake Animation for Failed Login */
-    .shake {
-      animation: shakeForm 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-      border-color: var(--error-color) !important;
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.35), 0 0 30px rgba(244, 63, 94, 0.4) !important;
-    }
-
-    @keyframes shakeForm {
-      10%, 90% { transform: translate3d(-3px, 0, 0); }
-      20%, 80% { transform: translate3d(5px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-      40%, 60% { transform: translate3d(6px, 0, 0); }
-    }
-
-    /* Submit Button with Purple to Red Gradient */
-    .btn-login {
-      position: relative;
-      width: 100%;
-      height: 52px;
-      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 40%, #e11d48 85%, #be123c 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 10px 25px -4px rgba(124, 58, 237, 0.55), 0 0 20px rgba(244, 63, 94, 0.4);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .btn-login::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-      transition: 0.5s;
-    }
-
-    .btn-login:hover {
-      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 40%, #f43f5e 85%, #e11d48 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -4px rgba(139, 92, 246, 0.7), 0 0 30px rgba(244, 63, 94, 0.55);
-    }
-
-    .btn-login:hover::after {
-      left: 100%;
-    }
-
-    .btn-login:active {
-      transform: translateY(1px) scale(0.99);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.45);
-    }
-
-    .btn-icon {
-      transition: transform 0.3s ease;
-    }
-
-    .btn-login:hover .btn-icon {
-      transform: translateX(-4px);
-    }
-
-    /* Loading Spinner */
-    .spinner {
-      display: none;
-      width: 20px;
-      height: 20px;
-      border: 2.5px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Success / Redirecting Screen */
-    .success-view {
-      display: none;
-      text-align: center;
-      animation: zoomIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes zoomIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .success-badge {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.35), rgba(244, 63, 94, 0.2));
-      border: 2px solid #c084fc;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 30px rgba(168, 85, 247, 0.55), 0 0 15px rgba(244, 63, 94, 0.4);
-      animation: pulseSuccess 2s infinite ease-in-out;
-    }
-
-    @keyframes pulseSuccess {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(168, 85, 247, 0.55); }
-      50% { transform: scale(1.06); box-shadow: 0 0 45px rgba(244, 63, 94, 0.7); }
-    }
-
-    .success-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
-
-    .success-subtitle {
-      font-size: 14px;
-      color: #c084fc;
-      margin-bottom: 24px;
-      font-weight: 600;
-    }
-
-    /* Footer text */
-    .system-footer {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-  </style>
+<meta charset="utf-8">
+<title>کتێبخانەی فایلەکانم</title>
+<meta name="claude:search" content="Kurdish (Sorani) file manager web page. The visitor drops or picks files, sees them listed with size and date, previews images, text, audio and video, and deletes them. Files are kept in the browser. Similar to a simple personal file locker or drive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e9eff1;--surface:#ffffff;--ink:#12262d;--muted:#5b707a;--line:#c6d4da;--accent:#0b7a75;--accent-ink:#ffffff;--danger:#b3312f;--drop:#d5ecea;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b20;--surface:#17272e;--ink:#e6f0f2;--muted:#93a9b1;--line:#2c4048;--accent:#3cc2b8;--accent-ink:#06201e;--danger:#ff8a86;--drop:#183a3a}}
+:root[data-theme="dark"]{--bg:#0f1b20;--surface:#17272e;--ink:#e6f0f2;--muted:#93a9b1;--line:#2c4048;--accent:#3cc2b8;--accent-ink:#06201e;--danger:#ff8a86;--drop:#183a3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;margin:0 0 4px;letter-spacing:0}
+.sub{color:var(--muted);margin:0 0 24px}
+#drop{display:block;border:2px dashed var(--accent);border-radius:20px;background:var(--surface);padding:42px 20px;text-align:center;cursor:pointer;transition:background .15s}
+#drop.over{background:var(--drop)}
+#drop:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+#drop strong{display:block;font-size:1.25rem}
+#drop span{color:var(--muted)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0 10px}
+.bar h2{font-size:1.15rem;margin:0}
+input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:200px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.del{color:var(--danger)}
+ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+li{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+.ext{flex:none;width:46px;height:46px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:.8rem;direction:ltr;overflow:hidden}
+.ext img{width:100%;height:100%;object-fit:cover}
+.meta{flex:1;min-width:0}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.info{color:var(--muted);font-size:.85rem}
+.empty{padding:34px 16px;text-align:center;color:var(--muted)}
+#view{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+#view[hidden]{display:none}
+#view .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#view img,#view video{max-width:100%;max-height:70vh;border-radius:10px;display:block;margin:auto}
+#view audio{width:100%}
+#view pre{margin:0;white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto;direction:ltr;text-align:left;font-size:.9rem}
+#msg{color:var(--muted);font-size:.9rem;margin-top:10px;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<main>
+  <h1>فایلەکانم</h1>
+  <p class="sub">فایلەکانت لێرە دابنێ، ببینە و بیانسڕەوە. هەموو شتێک لە وێبگەڕەکەی خۆتدا دەمێنێتەوە.</p>
 
-  <!-- Background Decorative Grid -->
-  <div class="bg-grid"></div>
+  <label id="drop">
+    <input type="file" id="pick" multiple>
+    <strong>فایل هەڵبژێرە یان ڕایکێشە ئێرە</strong>
+    <span>هەر جۆرە فایلێک: وێنە، دەق، دەنگ، ڤیدیۆ، PDF</span>
+  </label>
+  <div id="msg" role="status" aria-live="polite"></div>
 
-  <!-- Ambient Blurred Glowing Orbs -->
-  <div class="floating-shape shape-1"></div>
-  <div class="floating-shape shape-2"></div>
-  <div class="floating-shape shape-3"></div>
-
-  <!-- Floating Financial Symbols -->
-  <div class="floating-finance-icons">
-    <div class="f-icon i1">📊</div>
-    <div class="f-icon i2">⚖️</div>
-    <div class="f-icon i3">💰</div>
-    <div class="f-icon i4">📈</div>
-    <div class="f-icon i5">🧮</div>
+  <div class="bar">
+    <h2>فایلە هەڵگیراوەکان <span id="count"></span></h2>
+    <input type="search" id="q" placeholder="گەڕان بە ناو" aria-label="گەڕان بە ناو">
   </div>
+  <ul id="list"></ul>
 
-  <!-- Login Container -->
-  <div class="login-wrapper">
-    <div class="login-card" id="loginCard">
-      
-      <!-- Login View -->
-      <div id="loginView">
-        <!-- Header -->
-        <div class="card-header">
-          <div class="brand-icon-wrapper">
-            <div class="brand-icon-bg"></div>
-            <!-- Accounting Balance Scale & Chart SVG -->
-            <svg class="brand-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Scales of Justice / Balance for Accounting -->
-              <path d="M12 3v17"></path>
-              <path d="M5 7h14"></path>
-              <path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7z"></path>
-              <path d="M18 7l-3 6a3 3 0 0 0 6 0L18 7z"></path>
-              <path d="M8 21h8"></path>
-            </svg>
-          </div>
-          <h1 class="card-title">
-            <span class="title-gradient">ABDULKHALQ</span>
-          </h1>
-          <p class="card-subtitle">بەخێربێیت، تکایە زانیارییەکان بنووسە بۆ چوونەژوورەوە</p>
-          <div class="accounting-tag">
-            <span class="tag-dot"></span>
-            <span>سیستەمی دارایی و ژمێریاری</span>
-          </div>
-        </div>
+  <section id="view" hidden aria-label="پیشاندان"></section>
+</main>
 
-        <!-- Error Notification -->
-        <div class="error-container" id="errorBox">
-          <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span id="errorMessage">ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە!</span>
-        </div>
+<script>
+(function(){
+  var DB_NAME="my-files-site",STORE="files",db=null,memory=[],items=[],objectUrl=null;
+  var $=function(id){return document.getElementById(id)};
+  var list=$("list"),view=$("view"),msg=$("msg"),q=$("q"),drop=$("drop"),pick=$("pick");
 
-        <!-- Form -->
-        <form id="loginForm" autocomplete="off" onsubmit="return handleLogin(event)">
-          <!-- Username Field -->
-          <div class="form-group">
-            <label class="field-label" for="username">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <span>ناوی بەکارهێنەر</span>
-            </label>
-            <div class="input-box">
-              <input 
-                type="text" 
-                id="username" 
-                name="username"
-                class="input-field" 
-                placeholder="ناوی بەکارهێنەر بنووسە..."
-                required
-                autocomplete="username"
-              >
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </span>
-            </div>
-          </div>
+  function say(t){msg.textContent=t}
+  function fmtSize(n){if(n<1024)return n+" بایت";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(1)+" MB";return (n/1073741824).toFixed(2)+" GB"}
+  function fmtDate(t){try{return new Date(t).toLocaleString("ckb")}catch(e){return new Date(t).toLocaleString()}}
+  function extOf(n){var i=n.lastIndexOf(".");return i>0?n.slice(i+1,i+5).toUpperCase():"FILE"}
 
-          <!-- Password Field -->
-          <div class="form-group">
-            <label class="field-label" for="password">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <span>وشەی نهێنی</span>
-            </label>
-            <div class="input-box">
-              <input 
-                type="password" 
-                id="password" 
-                name="password"
-                class="input-field" 
-                placeholder="••••••••" 
-                required
-                autocomplete="current-password"
-              >
-              <!-- Toggle Visibility Eye Button -->
-              <button type="button" class="toggle-password" id="togglePasswordBtn" onclick="togglePasswordVisibility()" title="پیشاندان / شاردنەوەی وشەی نهێنی">
-                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" class="btn-login" id="submitBtn">
-            <span id="btnText">چوونەژوورەوە</span>
-            <div class="spinner" id="btnSpinner"></div>
-            <svg class="btn-icon" id="btnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <!-- RTL Left Arrow pointing into system -->
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-        </form>
-
-      </div>
-
-      <!-- Success / Redirecting Screen -->
-      <div id="successView" class="success-view">
-        <div class="success-badge">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
-        <h2 class="success-title">چوونەژوورەوە سەرکەوتوو بوو!</h2>
-        <p class="success-subtitle" id="redirectMsg">دەچێتە سەر پەڕەی مەبەست...</p>
-        <div style="margin-top: 20px; display: flex; justify-content: center;">
-          <div class="spinner" style="display: block; width: 28px; height: 28px; border-width: 3px; border-top-color: #c084fc;"></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="system-footer">
-      سیستەمی پارێزراوی ژمێریاری و دارایی 256-Bit SSL
-    </div>
-  </div>
-
-  <script>
-    // ==============================================================================
-    // ⚙️ ڕێکخستنی ناوی فایلەکەت و زانیاری چوونەژوورەوە:
-    // ==============================================================================
-
-    // 📍 [لاینی 829]: ناوی ئەو فایلەی کە دەتەوێت دوای چوونەژوورەوە لێی بکرێتەوە:
-    const TARGET_FILE = "zhmeryary.html"; // ناوی فایلەکەت لێرە دابنێ (وەک: dashboard.html)
-
-    // 🔒 یوزەر و وشەی نهێنی بە شێوازی شاردراوە (Encoded) دانراون تا لە ناو کۆد دیار نەبن:
-    // کۆدی 'YWJkdWxraGFscQ==' هاوتای بەکارهێنەرەکەتە
-    // کۆدی 'MTIzNA==' هاوتای وشەی نهێنیەکەتە
-    const SECRET_USER = "YWJkdWxraGFscQ=="; 
-    const SECRET_PASS = "MTIzNA==";
-
-    // ==============================================================================
-
-    // DOM Elements
-    const loginCard = document.getElementById('loginCard');
-    const loginView = document.getElementById('loginView');
-    const successView = document.getElementById('successView');
-    const redirectMsg = document.getElementById('redirectMsg');
-    const errorBox = document.getElementById('errorBox');
-    const errorMessage = document.getElementById('errorMessage');
-    const usernameInput = document.getElementById('username');
-    const passwordInput = document.getElementById('password');
-    const submitBtn = document.getElementById('submitBtn');
-    const btnText = document.getElementById('btnText');
-    const btnSpinner = document.getElementById('btnSpinner');
-    const btnIcon = document.getElementById('btnIcon');
-    const eyeIcon = document.getElementById('eyeIcon');
-
-    // Toggle Password Visibility
-    function togglePasswordVisibility() {
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        eyeIcon.innerHTML = `
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-          <line x1="1" y1="1" x2="23" y2="23"></line>
-        `;
-      } else {
-        passwordInput.type = 'password';
-        eyeIcon.innerHTML = `
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        `;
-      }
-    }
-
-    // پشکنینی دروستی یوزەر و وشەی نهێنی بە شێوازی شاردراوە
-    function verifyCredential(input, secret) {
-      if (!input || !secret) return false;
-      try {
-        return (btoa(input) === secret) || (input === secret) || (input === atob(secret));
-      } catch (e) {
-        return input === secret;
-      }
-    }
-
-    // Hide error helper
-    function hideError() {
-      errorBox.classList.remove('show');
-      loginCard.classList.remove('shake');
-    }
-
-    usernameInput.addEventListener('input', hideError);
-    passwordInput.addEventListener('input', hideError);
-
-    // Form Submission Handling
-    function handleLogin(event) {
-      event.preventDefault();
-      hideError();
-
-      const enteredUser = usernameInput.value.trim();
-      const enteredPass = passwordInput.value;
-
-      // Start Loading State
-      submitBtn.disabled = true;
-      btnText.style.display = 'none';
-      btnIcon.style.display = 'none';
-      btnSpinner.style.display = 'block';
-
-      // پشکنینی زانیارییەکان
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        btnText.style.display = 'inline';
-        btnIcon.style.display = 'inline';
-        btnSpinner.style.display = 'none';
-
-        const isUserValid = verifyCredential(enteredUser, SECRET_USER);
-        const isPassValid = verifyCredential(enteredPass, SECRET_PASS);
-
-        if (isUserValid && isPassValid) {
-          // سەرکەوتوو بوو - گواستنەوە بۆ فایلی تۆمارکراو
-          loginView.style.display = 'none';
-          successView.style.display = 'block';
-          redirectMsg.textContent = 'چوونەژوورەوە پەسەندکرا! دەچێتە سەر ' + TARGET_FILE;
-          
-          setTimeout(() => {
-            window.location.href = TARGET_FILE;
-          }, 800);
-        } else {
-          // Failure: Shake & Glow error
-          loginCard.classList.add('shake');
-          errorBox.classList.add('show');
-          
-          if (!isUserValid && !isPassValid) {
-            errorMessage.textContent = 'ناوی بەکارهێنەر و وشەی نهێنی هەڵەن!';
-          } else if (!isUserValid) {
-            errorMessage.textContent = 'ناوی بەکارهێنەر نادروستە!';
-          } else {
-            errorMessage.textContent = 'وشەی نهێنی هەڵەیە!';
-          }
-
-          setTimeout(() => {
-            loginCard.classList.remove('shake');
-          }, 600);
-        }
-      }, 550);
-
-      return false;
-    }
-
-    // Interactive Smooth 3D Card Movement
-    document.addEventListener('mousemove', (e) => {
-      const card = document.getElementById('loginCard');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const rotateX = -(y / rect.height) * 11;
-      const rotateY = (x / rect.width) * 11;
-      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+  /* ---- storage (IndexedDB, falls back to memory) ---- */
+  function openDb(){
+    return new Promise(function(res){
+      try{
+        var r=indexedDB.open(DB_NAME,1);
+        r.onupgradeneeded=function(){r.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};
+        r.onsuccess=function(){db=r.result;res()};
+        r.onerror=function(){res()};
+      }catch(e){res()}
     });
-
-    document.addEventListener('mouseleave', () => {
-      const card = document.getElementById('loginCard');
-      if (card) {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      }
+  }
+  function all(){
+    return new Promise(function(res){
+      if(!db){res(memory.slice());return}
+      try{var rq=db.transaction(STORE).objectStore(STORE).getAll();rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){res([])}}catch(e){res([])}
     });
-  </script>
+  }
+  function add(rec){
+    return new Promise(function(res,rej){
+      if(!db){rec.id=Date.now()+Math.random();memory.push(rec);res();return}
+      try{var tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).add(rec);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}}catch(e){rej(e)}
+    });
+  }
+  function remove(id){
+    return new Promise(function(res){
+      if(!db){memory=memory.filter(function(m){return m.id!==id});res();return}
+      try{var tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=res}catch(e){res()}
+    });
+  }
+
+  /* ---- UI ---- */
+  function closeView(){if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}view.hidden=true;view.innerHTML=""}
+  function show(rec){
+    closeView();
+    var t=rec.type||"",head=document.createElement("div");
+    head.className="head";
+    var title=document.createElement("strong");title.textContent=rec.name;title.style.direction="ltr";
+    var x=document.createElement("button");x.textContent="داخستن";x.onclick=closeView;
+    head.appendChild(title);head.appendChild(x);view.appendChild(head);
+    if(t.indexOf("image/")===0||t.indexOf("video/")===0||t.indexOf("audio/")===0){
+      objectUrl=URL.createObjectURL(rec.blob);
+      var el=document.createElement(t.indexOf("image/")===0?"img":t.indexOf("video/")===0?"video":"audio");
+      el.src=objectUrl;if(el.tagName!=="IMG")el.controls=true;else el.alt=rec.name;
+      view.appendChild(el);
+    }else if(t.indexOf("text/")===0||/\.(txt|md|json|csv|html|css|js|xml|log)$/i.test(rec.name)){
+      var pre=document.createElement("pre");pre.textContent="...";view.appendChild(pre);
+      rec.blob.text().then(function(s){pre.textContent=s.length>20000?s.slice(0,20000)+"\n…":s});
+    }else{
+      var p=document.createElement("p");p.textContent="پیشاندانی ئەم جۆرە فایلە لە وێبگەڕدا نییە.";view.appendChild(p);
+    }
+    view.hidden=false;view.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function render(){
+    var term=q.value.trim().toLowerCase();
+    var shown=items.filter(function(r){return r.name.toLowerCase().indexOf(term)!==-1}).sort(function(a,b){return b.added-a.added});
+    $("count").textContent=items.length?"("+items.length+")":"";
+    list.innerHTML="";
+    if(!shown.length){
+      var e=document.createElement("li");e.className="empty";
+      e.textContent=items.length?"هیچ فایلێک بەم ناوە نەدۆزرایەوە.":"هێشتا هیچ فایلێکت نییە. یەکەمیان لە سەرەوە دابنێ.";
+      list.appendChild(e);return;
+    }
+    shown.forEach(function(r){
+      var li=document.createElement("li");
+      var badge=document.createElement("div");badge.className="ext";
+      if((r.type||"").indexOf("image/")===0){
+        var im=document.createElement("img");im.alt="";im.src=URL.createObjectURL(r.blob);im.onload=function(){URL.revokeObjectURL(im.src)};badge.appendChild(im);
+      }else badge.textContent=extOf(r.name);
+      var meta=document.createElement("div");meta.className="meta";
+      var n=document.createElement("div");n.className="name";n.textContent=r.name;n.title=r.name;
+      var i=document.createElement("div");i.className="info";i.textContent=fmtSize(r.size)+" - "+fmtDate(r.added);
+      meta.appendChild(n);meta.appendChild(i);
+      var b1=document.createElement("button");b1.textContent="پیشاندان";b1.onclick=function(){show(r)};
+      var b2=document.createElement("button");b2.textContent="سڕینەوە";b2.className="del";
+      b2.onclick=function(){
+        if(b2.dataset.sure){remove(r.id).then(refresh);closeView()}
+        else{b2.dataset.sure="1";b2.textContent="دڵنیایت؟";setTimeout(function(){delete b2.dataset.sure;b2.textContent="سڕینەوە"},3000)}
+      };
+      li.appendChild(badge);li.appendChild(meta);li.appendChild(b1);li.appendChild(b2);list.appendChild(li);
+    });
+  }
+  function refresh(){return all().then(function(a){items=a;render()})}
+
+  function addFiles(files){
+    var arr=Array.prototype.slice.call(files);if(!arr.length)return;
+    var ok=0,fail=0;
+    arr.reduce(function(p,f){
+      return p.then(function(){return add({name:f.name,size:f.size,type:f.type,added:Date.now(),blob:f}).then(function(){ok++},function(){fail++})});
+    },Promise.resolve()).then(function(){
+      say(ok+" فایل زیادکرا"+(fail?"، "+fail+" فایل سەرکەوتوو نەبوو (شوێن پڕە یان ڕێگەپێدراو نییە).":"."));
+      return refresh();
+    });
+  }
+
+  pick.addEventListener("change",function(){addFiles(pick.files);pick.value=""});
+  ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){if(e.dataTransfer)addFiles(e.dataTransfer.files)});
+  q.addEventListener("input",render);
+
+  openDb().then(function(){
+    if(!db)say("هەڵگرتنی هەمیشەیی لە دەسترس نییە؛ فایلەکان تەنها تا داخستنی پەڕە دەمێننەوە.");
+    return refresh();
+  });
+})();
+</script>
 </body>
 </html>
