@@ -51,6 +51,20 @@ function el(tag, text, cls) {
   return e;
 }
 
+// پێش دابەزاندن دڵنیا دەبێتەوە کە فایلەکە لەسەر سێرڤەر هەیە
+async function check(e, a) {
+  if (location.protocol === "file:") return;
+  e.preventDefault();
+  try {
+    const res = await fetch(a.href, { method: "HEAD", cache: "no-store" });
+    if (!res.ok) return alert("فایلەکە لەسەر سێرڤەر نەدۆزرایەوە:\n" + a.download);
+  } catch {}
+  const go = document.createElement("a");
+  go.href = a.href;
+  go.download = a.download;
+  go.click();
+}
+
 function show(word = "") {
   list.innerHTML = "";
   const found = files.filter(f => f.name.toLowerCase().includes(word.trim().toLowerCase()));
@@ -59,10 +73,17 @@ function show(word = "") {
     const li = el("li");
     const info = el("div", "", "info");
     info.append(el("b", f.name), el("small", f.info));
-    const a = el("a", "دابەزاندن");
+    const web = f.path.startsWith("http"); // لینکی دەرەکی یان فایل
+    const a = el("a", web ? "کردنەوە" : "دابەزاندن");
     a.href = encodeURI(f.path);
-    a.download = f.path.split("/").pop();
-    li.append(el("span", f.path.split(".").pop().toUpperCase(), "ext"), info, a);
+    if (web) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.download = f.path.split("/").pop();
+      a.addEventListener("click", e => check(e, a));
+    }
+    li.append(el("span", f.ext || f.path.split(".").pop().toUpperCase(), "ext"), info, a);
     list.append(li);
   }
 }
