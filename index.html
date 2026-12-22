@@ -55,12 +55,18 @@ function el(tag, text, cls) {
 async function check(e, a) {
   if (location.protocol === "file:") return;
   e.preventDefault();
-  try {
-    const res = await fetch(a.href, { method: "HEAD", cache: "no-store" });
-    if (!res.ok) return alert("فایلەکە لەسەر سێرڤەر نەدۆزرایەوە:\n" + a.download);
-  } catch {}
+  // سەرەتا لە files/ دەگەڕێت، پاشان لە تەنیشت index.html
+  const urls = [a.href, new URL(encodeURIComponent(a.download), location.href).href];
+  let found = "";
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      if (res.status !== 404) { found = url; break; }
+    } catch { found = url; break; }
+  }
+  if (!found) return alert("فایلەکە ئەپلۆد نەکراوە. ئەم لینکانە تاقیکرانەوە:\n" + urls.join("\n"));
   const go = document.createElement("a");
-  go.href = a.href;
+  go.href = found;
   go.download = a.download;
   go.click();
 }
